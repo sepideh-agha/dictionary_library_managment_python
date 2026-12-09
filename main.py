@@ -72,9 +72,17 @@ def menu_membership():
         elif choice == 7:
             break   
 def menu_reports():
-    print('1) reports borrow')
-    print('2) reports buy')
-    print('3) Back')
+    while True:
+        print('1) reports borrow')
+        print('2) reports buy')
+        print('3) Back')
+        choice = get_number('Choose what u want to do: ', 1, 3)
+        if choice == 1:
+            reports_borrow()
+        elif choice == 2:
+            reports_buy()
+        elif choice == 3:
+            break
 
 def add_book():
     name = get_input('Type the name of the book: ')
@@ -84,6 +92,8 @@ def add_book():
         'writer': writer
     }
     library['books'].append(book)
+    print(f'The {book['name']} book is added.')
+
 def delete_book():
     books = library['books']
     index = get_number('Type the index of the book: ', 0, len(books))
@@ -144,7 +154,7 @@ def borrow_book():
     index_book = get_number('Type the book index: ', 0, len(books))
     book = books.pop(index_book)
     member['borrow'].append(book)
-    print(f'u have borrowed: {book['name']}')
+    print(f'{member['full_name']} has borrowed: {book['name']}')
 
 def buy_book():
     members = library['members']
@@ -154,7 +164,7 @@ def buy_book():
     index_book = get_number('Type the book index: ', 0, len(books))
     book = books.pop(index_book)
     member['buy'].append(book)
-    print(f'u have bought: {book['name']}')
+    print(f'{member['name']} has bought: {book['name']}')
     
 def return_book():
     members = library['members']
@@ -164,7 +174,7 @@ def return_book():
     index_book = get_number('Type the book index: ', 0, len(borrow))
     book = borrow.pop(index_book)
     library['books'].append(book)
-    print(f'u have returned: {book['name']}')
+    print(f'{member['name']} have returned: {book['name']}')
 
 def get_input(prompt):
     while True:
@@ -172,5 +182,32 @@ def get_input(prompt):
         if choice != '':
             return choice
 
+def reports_borrow():
+    members = library['members']
+    for member in members:
+        book_name= []
+        if member['borrow'] != []:
+            for book in member['borrow']:
+                book_name.append(book['name'])
+            if member == members[-1]:
+                print(f'{member['full_name']} has borrowed {book_name} books')
+            else:   
+                print(f'{member['full_name']} has borrowed {book_name} books', end=',\n')
+        else:
+            print(f'{member['full_name']} didn\'t borrow book')
+def reports_buy():
+    members = library['members']
+    for member in members:
+        book_name= []
+        if member['borrow'] != []:
+            for book in member['borrow']:
+                book_name.append(book['name'])
+            if member['buy'] != []:
+                if member == members[-1]:
+                    print(f'{member['full_name']} has bought {member['buy']} books')
+                else:   
+                    print(f'{member['full_name']} has bought {member['buy']} books', end=',\n')
+        else:
+            print(f'{member['full_name']} didn\'t buy book')
 if __name__ == '__main__':
     main()
