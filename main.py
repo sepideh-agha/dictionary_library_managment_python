@@ -1,7 +1,34 @@
-library = {
-    'books': [],
-    'members': []
-}
+class Library:
+    def __init__(self,):
+        self.books: list[Book] = []
+        self.members: list[Member] = []
+
+    def add_book(self, book: Book):
+        self.books.append(book)
+    
+    def create_book(self, name: str, writer: str):
+        book = Book(name, writer)
+        self.add_book(book)
+
+class Member:
+    def __init__(self, full_name):
+        self.full_name = full_name
+        self.borrow = []
+        self.buy = []
+
+    def __str__(self):
+        return self.full_name
+
+class Book:
+    def __init__(self, name, writer):
+        self.name = name
+        self.writer = writer
+
+    def __str__(self):
+        return f'{self.name} by {self.writer}'
+
+library = Library()
+
 def main():
     while True:
         print('1) working with books.')
@@ -71,6 +98,7 @@ def menu_membership():
             return_book()
         elif choice == 7:
             break   
+
 def menu_reports():
     while True:
         print('1) reports borrow')
@@ -87,23 +115,19 @@ def menu_reports():
 def add_book():
     name = get_input('Type the name of the book: ')
     writer = get_input('Type the name of the writer: ')
-    book = {
-        'name': name,
-        'writer': writer
-    }
-    library['books'].append(book)
-    print(f'The {book['name']} book is added.')
+    library.create_book(name, writer)
+    print(f'The {name} book is added.')
 
 def delete_book():
-    books = library['books']
+    books = library.books
     index = get_number('Type the index of the book: ', 0, len(books))
     book = books.pop(index)
-    print(f'The {book['name']} book is deleted.')
+    print(f'The {book.name} book is deleted.')
 
     # print(f'The {library['books'].pop(get_number('Type the index of the book: ', 0, len(library['books'])))['name']} book is deleted.')
 
 def show_book():
-    books = library['books']
+    books = library.books
     if books:
         for book in books:
             if book == books[-1]:
@@ -112,6 +136,7 @@ def show_book():
                 print(book, end = ',\n')
     else:
         print('There are not any books.')
+
 def get_book(name):
     books = library['books']
     for book in books:
@@ -119,24 +144,20 @@ def get_book(name):
             return book
 
 def add_member():
-    members = library['members']
-    full_name = get_input('Type the full name: ')
-    member = {
-        'full_name': full_name
-    }
-    member['borrow'] = []
-    member['buy'] = []
+    members = library.members
+    full_name: str = get_input('Type the full name: ')
+    member = Member(full_name)
     members.append(member)
-    print(f'{member["full_name"]} has been added')
+    print(f'{member.full_name} has been added')
 
 def delete_member():
-    members = library['members']
+    members = library.members
     index = get_number('Type the index: ', 0, len(members))
     member = members.pop(index)
-    print(f'this {member['name']} is deleted.')
+    print(f'this {member.full_name} is deleted.')
 
 def show_member():
-    members = library['members']
+    members = library.members
     if members:
         for member in members:
             if member == members[-1]:
@@ -147,34 +168,34 @@ def show_member():
         print('it\'s none')      
 
 def borrow_book():
-    members = library['members']
-    books = library['books']
+    members = library.members
+    books = library.books
     index_member = get_number('Type the member index: ', 0, len(members))
     member = members[index_member]
     index_book = get_number('Type the book index: ', 0, len(books))
     book = books.pop(index_book)
-    member['borrow'].append(book)
-    print(f'{member['full_name']} has borrowed: {book['name']}')
+    member.borrow.append(book)
+    print(f'{member.full_name} has borrowed: {book.name}')
 
 def buy_book():
-    members = library['members']
-    books = library['books']
+    members = library.members
+    books = library.books
     index_member = get_number('Type the member index: ', 0, len(members))
     member = members[index_member]
     index_book = get_number('Type the book index: ', 0, len(books))
     book = books.pop(index_book)
-    member['buy'].append(book)
-    print(f'{member['name']} has bought: {book['name']}')
+    member.buy.append(book)
+    print(f'{member.full_name} has bought: {book.name}')
     
 def return_book():
-    members = library['members']
+    members = library.members
     index_member = get_number('Type the member index: ', 0, len(members))
     member = members[index_member]
-    borrow = member['borrow']
+    borrow = member.borrow
     index_book = get_number('Type the book index: ', 0, len(borrow))
     book = borrow.pop(index_book)
-    library['books'].append(book)
-    print(f'{member['name']} have returned: {book['name']}')
+    library.books.append(book)
+    print(f'{member.full_name} have returned: {book.name}')
 
 def get_input(prompt):
     while True:
@@ -183,31 +204,33 @@ def get_input(prompt):
             return choice
 
 def reports_borrow():
-    members = library['members']
+    members = library.members
     for member in members:
-        book_name= []
-        if member['borrow'] != []:
-            for book in member['borrow']:
-                book_name.append(book['name'])
+        book_name = []
+        if member.borrow != []:
+            for book in member.borrow:
+                book_name.append(book.name)
             if member == members[-1]:
-                print(f'{member['full_name']} has borrowed {book_name} books')
+                print(f'{member.full_name} has borrowed {book_name} books')
             else:   
-                print(f'{member['full_name']} has borrowed {book_name} books', end=',\n')
+                print(f'{member.full_name} has borrowed {book_name} books', end=',\n')
         else:
-            print(f'{member['full_name']} didn\'t borrow book')
+            print(f'{member.full_name} didn\'t borrow book')
+
 def reports_buy():
-    members = library['members']
+    members = library.members
     for member in members:
         book_name= []
-        if member['borrow'] != []:
-            for book in member['borrow']:
-                book_name.append(book['name'])
-            if member['buy'] != []:
+        if member.borrow != []:
+            for book in member.borrow:
+                book_name.append(book.name)
+            if member.buy != []:
                 if member == members[-1]:
-                    print(f'{member['full_name']} has bought {member['buy']} books')
+                    print(f'{member.full_name} has bought {member.buy} books')
                 else:   
-                    print(f'{member['full_name']} has bought {member['buy']} books', end=',\n')
+                    print(f'{member.full_name} has bought {member.buy} books', end=',\n')
         else:
-            print(f'{member['full_name']} didn\'t buy book')
+            print(f'{member.full_name} didn\'t buy book')
+
 if __name__ == '__main__':
     main()
